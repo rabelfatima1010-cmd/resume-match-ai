@@ -28,7 +28,7 @@
           <label class="file-btn">Upload PDF<input id="resume-file" type="file" accept=".pdf,.txt" hidden /></label>
         </div>
         <textarea id="resume" placeholder="Paste your resume text here, or upload a PDF…"></textarea>
-        <small id="resume-count" class="count">0 words</small>
+        <small class="count"><span id="resume-count">0 words</span><span id="live-hint" class="live-hint" hidden>⚡ Live mode: edit your resume and the score updates as you type</span></small>
       </div>
       <div class="panel">
         <div class="panel-head"><label for="jd">💼 Job description</label></div>
@@ -45,9 +45,12 @@
 
     <section id="results" hidden>
       <div class="summary card">
-        <div class="ring" id="ring"><span id="score">0</span><small>/ 100</small></div>
+        <div class="ring-wrap">
+          <div class="ring" id="ring"><span id="score">0</span><small>/ 100</small></div>
+          <span id="delta" class="delta" hidden></span>
+        </div>
         <div class="summary-text">
-          <h2 id="verdict">–</h2>
+          <div class="verdict-row"><h2 id="verdict">–</h2><button id="share" class="share-btn">📸 Share my score</button></div>
           <p id="verdict-note"></p>
           <div class="bar-row"><span>Skills match</span><div class="bar"><i id="bar-skills"></i></div><b id="pct-skills">–</b></div>
           <div class="bar-row"><span>Experience match (AI)</span><div class="bar"><i id="bar-ai"></i></div><b id="pct-ai">–</b></div>
@@ -66,16 +69,47 @@
       </div>
 
       <div class="card">
+        <h3>🔥 Resume heatmap</h3>
+        <p class="hint">Every line of your resume, coloured by how relevant it is to this job. Click a line to jump to it and edit. The score updates live.</p>
+        <div class="legend"><span class="hot">Strong match</span><span class="warm">Somewhat related</span><span class="cold">Not relevant to this job</span></div>
+        <div id="heatmap" class="heatmap"></div>
+      </div>
+
+      <div class="card">
         <h3>📋 Job requirements, one by one</h3>
         <p class="hint">For each requirement, the AI finds the line in your resume that covers it best, even when different words are used.</p>
         <ul id="reqs" class="reqs"></ul>
       </div>
 
       <div class="card">
-        <h3>💡 How to improve your resume for this job</h3>
+        <h3>✍️ Bullet fixer</h3>
+        <p class="hint">Weak bullet points found in your resume, with a stronger way to write each one. Fill in the [brackets] with your real numbers.</p>
+        <div id="bullets"></div>
+      </div>
+
+      <div class="card">
+        <h3>📚 Your learning roadmap</h3>
+        <p class="hint">A free, week-by-week plan to close the skill gaps for this job.</p>
+        <ol id="roadmap" class="roadmap"></ol>
+      </div>
+
+      <div class="card">
+        <h3>💡 More tips for this job</h3>
         <ol id="tips" class="tips"></ol>
       </div>
     </section>
+
+    <dialog id="share-dialog" class="share-dialog">
+      <h3>📸 Share your score</h3>
+      <canvas id="card-canvas" width="1200" height="627"></canvas>
+      <label class="field">Job title on the card <input id="card-title" maxlength="60" /></label>
+      <p class="hint">The card shows only your score and job title, never your resume. Download it, then attach it to a LinkedIn post.</p>
+      <div class="dialog-actions">
+        <button id="card-download" class="primary">⬇ Download image</button>
+        <a id="card-linkedin" class="ghost btn-link" target="_blank" rel="noopener">Open LinkedIn</a>
+        <button id="card-close" class="ghost">Close</button>
+      </div>
+    </dialog>
 
     <section class="how card">
       <h3>How does it work?</h3>
@@ -83,6 +117,7 @@
         <li><b>Skill detection:</b> both texts are scanned for 100+ skills (Python, SQL, Figma, SEO…), so you see exactly which ones are missing.</li>
         <li><b>AI meaning match:</b> a small AI model (<code>all-MiniLM-L6-v2</code>) turns every sentence into numbers that capture its meaning, then compares each job requirement with every line of your resume. That's why "built dashboards in Power BI" can match "create reports for management".</li>
         <li><b>Score:</b> 60% skills + 40% meaning match, plus practical tips.</li>
+        <li><b>Live mode:</b> embeddings are cached per line, so when you edit your resume only the changed lines are re-scored. That makes the score update instantly.</li>
       </ol>
       <p>Everything runs on your device using <a href="https://huggingface.co/docs/transformers.js" target="_blank" rel="noopener">Transformers.js</a>. Nothing is uploaded or stored.</p>
     </section>

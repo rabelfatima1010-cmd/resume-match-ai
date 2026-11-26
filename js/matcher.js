@@ -124,6 +124,17 @@ export function matchRequirements(requirements, reqVecs, resumeLines, resVecs, r
   return { rows, score };
 }
 
+/**
+ * Heatmap: how relevant each resume line is to the job (best similarity to any requirement).
+ * Returns "hot" | "warm" | "cold" per line vector.
+ */
+export function lineHeat(lineVecs, reqVecs) {
+  return lineVecs.map((v) => {
+    const best = reqVecs.reduce((m, r) => Math.max(m, cosine(v, r)), -1);
+    return { similarity: best, level: best >= 0.42 ? "hot" : best >= 0.25 ? "warm" : "cold" };
+  });
+}
+
 /** Combine the two scores into one 0-100 number. */
 export function overallScore(skillScore, semanticScore) {
   const parts = [[skillScore, 0.6], [semanticScore, 0.4]].filter(([s]) => s !== null && s !== undefined);

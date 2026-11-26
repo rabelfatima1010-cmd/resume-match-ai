@@ -11,6 +11,7 @@ Data Analyst Intern, RetailCo (2024 - 2025)
 - Wrote SQL queries in MySQL to pull weekly performance numbers
 - Created monthly reports and charts for the management team, cutting reporting time by 40%
 - Presented findings to managers and worked closely with the marketing team
+- Responsible for updating the sales database and fixing data errors
 
 PROJECTS
 - Customer churn prediction: trained a machine learning model with scikit-learn (82% accuracy)
