@@ -1,0 +1,5 @@
+node_modules/
+.vercel/
+# personal notes, not for the public repo
+SAMJHO.md
+LINKEDIN_POST.md

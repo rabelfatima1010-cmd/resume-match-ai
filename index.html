@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ResumeMatch AI · Free resume vs job description checker</title>
+  <meta name="description" content="Paste your resume and a job description. A free AI model running in your browser scores the match, finds missing skills and suggests improvements. Your resume never leaves your device." />
+  <meta property="og:title" content="ResumeMatch AI: how well does your resume fit the job?" />
+  <meta property="og:description" content="Free, private AI resume checker. Runs 100% in your browser." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎯</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="hero">
+    <div class="wrap">
+      <span class="badge">🔒 100% private · runs in your browser · free</span>
+      <h1>How well does your resume match the job?</h1>
+      <p class="lead">Paste your resume and a job description. An AI model scores the match, shows which skills are missing, and tells you exactly what to improve.</p>
+      <div id="model-status" class="status loading"><span class="dot"></span><span class="text">Loading AI model (≈ 23 MB, one time only)…</span></div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="inputs">
+      <div class="panel">
+        <div class="panel-head">
+          <label for="resume">📄 Your resume</label>
+          <label class="file-btn">Upload PDF<input id="resume-file" type="file" accept=".pdf,.txt" hidden /></label>
+        </div>
+        <textarea id="resume" placeholder="Paste your resume text here, or upload a PDF…"></textarea>
+        <small id="resume-count" class="count">0 words</small>
+      </div>
+      <div class="panel">
+        <div class="panel-head"><label for="jd">💼 Job description</label></div>
+        <textarea id="jd" placeholder="Paste the job description here (from LinkedIn, Indeed, Rozee…)"></textarea>
+        <small id="jd-count" class="count">0 words</small>
+      </div>
+    </section>
+
+    <div class="actions">
+      <button id="check" class="primary">Check match</button>
+      <button id="sample" class="ghost">Try a sample</button>
+    </div>
+    <p id="error" class="error" hidden></p>
+
+    <section id="results" hidden>
+      <div class="summary card">
+        <div class="ring" id="ring"><span id="score">0</span><small>/ 100</small></div>
+        <div class="summary-text">
+          <h2 id="verdict">–</h2>
+          <p id="verdict-note"></p>
+          <div class="bar-row"><span>Skills match</span><div class="bar"><i id="bar-skills"></i></div><b id="pct-skills">–</b></div>
+          <div class="bar-row"><span>Experience match (AI)</span><div class="bar"><i id="bar-ai"></i></div><b id="pct-ai">–</b></div>
+        </div>
+      </div>
+
+      <div class="grid2">
+        <div class="card">
+          <h3>✅ Skills you have</h3>
+          <div id="matched" class="chips"></div>
+        </div>
+        <div class="card">
+          <h3>❌ Skills missing from your resume</h3>
+          <div id="missing" class="chips"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>📋 Job requirements, one by one</h3>
+        <p class="hint">For each requirement, the AI finds the line in your resume that covers it best, even when different words are used.</p>
+        <ul id="reqs" class="reqs"></ul>
+      </div>
+
+      <div class="card">
+        <h3>💡 How to improve your resume for this job</h3>
+        <ol id="tips" class="tips"></ol>
+      </div>
+    </section>
+
+    <section class="how card">
+      <h3>How does it work?</h3>
+      <ol>
+        <li><b>Skill detection:</b> both texts are scanned for 100+ skills (Python, SQL, Figma, SEO…), so you see exactly which ones are missing.</li>
+        <li><b>AI meaning match:</b> a small AI model (<code>all-MiniLM-L6-v2</code>) turns every sentence into numbers that capture its meaning, then compares each job requirement with every line of your resume. That's why "built dashboards in Power BI" can match "create reports for management".</li>
+        <li><b>Score:</b> 60% skills + 40% meaning match, plus practical tips.</li>
+      </ol>
+      <p>Everything runs on your device using <a href="https://huggingface.co/docs/transformers.js" target="_blank" rel="noopener">Transformers.js</a>. Nothing is uploaded or stored.</p>
+    </section>
+  </main>
+
+  <footer class="wrap footer">
+    Built by <a id="author" href="https://github.com/rabelfatima1010-cmd" target="_blank" rel="noopener">Rabel Fatima</a> · <a id="source" href="https://github.com/rabelfatima1010-cmd/resume-match-ai" target="_blank" rel="noopener">Source code</a>
+  </footer>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
