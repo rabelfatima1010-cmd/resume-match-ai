@@ -13,7 +13,7 @@ const AUTHOR = {
   profile: "https://github.com/rabelfatima1010-cmd", // swap for your LinkedIn URL if you like
   source: "https://github.com/rabelfatima1010-cmd/resume-match-ai",
 };
-const SITE = "rabel-resume-match.vercel.app";
+const SITE = "resumematch-by-rabel.vercel.app";
 
 const TRANSFORMERS_URL = "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/+esm";
 const PDFJS_URL = "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.5.438/build/pdf.min.mjs";

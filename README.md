@@ -12,7 +12,7 @@
 
 🔒 **Runs 100% in your browser.** The AI model is downloaded once (≈23 MB) and runs on your device, so your resume is never uploaded anywhere. No server, no API key, no cost.
 
-**Live demo:** https://rabel-resume-match.vercel.app
+**Live demo:** https://resumematch-by-rabel.vercel.app
 
 ## Why not just ask ChatGPT?
 
