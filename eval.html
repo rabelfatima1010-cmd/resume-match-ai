@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ResumeMatch AI · How accurate is the score?</title>
+  <meta name="description" content="Open evaluation: how often the ResumeMatch score agrees with human relevance labels on 84 resume–job pairs." />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📏</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+  <style>
+    .evt { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .evt th, .evt td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; }
+    .evt thead th { color: var(--muted); font-size: 13px; white-space: nowrap; }
+    .evt td.best { background: #f0fdf4; font-weight: 700; }
+    .method li { margin: 6px 0; }
+  </style>
+</head>
+<body>
+  <header class="hero" style="padding:40px 0 30px">
+    <div class="wrap">
+      <span class="badge">📏 Open evaluation · runs in your browser</span>
+      <h1>How accurate is the match score?</h1>
+      <p class="lead">84 resume–job pairs, rated by hand <b>before</b> the system was run. Does the score agree with the human ratings?</p>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="actions"><button id="run" class="primary">▶ Run the evaluation (~1 minute)</button><a class="ghost btn-link" href="./">← Back to ResumeMatch</a></div>
+    <p id="status" class="hint" style="text-align:center"></p>
+    <div id="results"></div>
+    <div class="card how method">
+      <h3>🧪 Method</h3>
+      <ul class="hint">
+        <li><b>Data:</b> 3 job descriptions (Data Analyst, Frontend Developer, Digital Marketing) × 28 fictional resumes = 84 pairs. Each pair was labelled 0–3 (0 = not relevant, 3 = strong fit) before any system was run. The set includes hard cases: keyword stuffers (skills pasted into a list, unrelated career) and paraphrasers (good fits who use different words). Same labelled set as the <a href="https://hireflow-by-rabel.vercel.app/eval.html" target="_blank" rel="noopener">HireFlow benchmark</a>.</li>
+        <li><b>No peeking:</b> any tuning is done on the Data Analyst job (dev). Headline numbers are on the two other jobs (test).</li>
+        <li><b>Limits:</b> small, synthetic, one labeller (not recruiters). Treat it as a sanity check, not proof of real-world accuracy.</li>
+      </ul>
+    </div>
+  </main>
+  <footer class="wrap footer">Built by <a href="https://github.com/rabelfatima1010-cmd" target="_blank" rel="noopener">Rabel Fatima</a> · <a href="https://github.com/rabelfatima1010-cmd/resume-match-ai" target="_blank" rel="noopener">Source code</a></footer>
+  <script type="module" src="js/eval.js"></script>
+</body>
+</html>

@@ -93,6 +93,80 @@ export function compareSkills(resumeText, jdText) {
   return { matched, missing, optionalMissing, score: total ? got / total : null };
 }
 
+// ------------------------------------------------------------ smarter skills (v2)
+const SKILLS_HEAD = /^(technical\s+|core\s+|key\s+)?(skills|competencies|tools|technologies|expertise)\b/i;
+const OTHER_HEAD = /^(experience|work experience|professional experience|employment|work history|education|projects|certifications?|summary|profile|objective|languages|achievements|awards|interests|references)\b/i;
+
+/**
+ * Split a resume into skills that are *demonstrated* (used in experience/project sentences)
+ * and skills that are only *listed* (skills section or comma-separated keyword lines).
+ */
+export function skillEvidence(text) {
+  let inSkills = false;
+  const body = [];
+  for (const raw of text.split(/\r?\n/)) {
+    const l = raw.trim();
+    if (l.length < 40 && SKILLS_HEAD.test(l)) { inSkills = true; continue; }
+    if (l.length < 40 && OTHER_HEAD.test(l)) inSkills = false;
+    const keywordLine = extractSkills(l).length >= 4 && (l.match(/,/g) || []).length >= 3;
+    if (!inSkills && !keywordLine) body.push(l);
+  }
+  const demonstrated = new Set(extractSkills(body.join("\n")).map((s) => s.name));
+  const listed = new Set(extractSkills(text).map((s) => s.name).filter((n) => !demonstrated.has(n)));
+  return { demonstrated, listed, body };
+}
+
+/**
+ * Per-skill view of the job: for every skill unit, is it demonstrated, only listed, or absent?
+ * semantic (optional): per unit, the best similarity between the skill name and a resume sentence,
+ * used to catch skills written differently (e.g. "GA4" for "Google Analytics").
+ */
+export function skillParts(resumeText, jdText) {
+  const { demonstrated, listed } = skillEvidence(resumeText);
+  return skillUnits(jdText).map((u) => ({
+    names: u.names,
+    category: u.category,
+    optional: u.optional,
+    demonstrated: u.names.some((n) => demonstrated.has(n)),
+    listed: u.names.some((n) => listed.has(n)),
+    semSim: 0,
+    semLine: "",
+  }));
+}
+
+/**
+ * Skill score from skill parts.
+ *  evidence: a skill only listed (never used in a sentence) earns half credit
+ *  semT:     a skill missing by name but similar in meaning to a resume line (>= semT) earns half credit
+ */
+export function skillScoreV2(parts, { evidence = true, semT = null } = {}) {
+  let got = 0, total = 0;
+  for (const p of parts) {
+    const w = p.optional ? 0.5 : 1;
+    total += w;
+    if (p.demonstrated) got += w;
+    else if (p.listed) got += evidence ? w * 0.5 : w;
+    else if (semT !== null && p.semSim >= semT) got += w * 0.5;
+  }
+  return total ? got / total : null;
+}
+
+/**
+ * What the UI shows: each job skill as shown in practice, only listed, found by meaning, or missing.
+ * Keeps the {matched, missing, optionalMissing, score} shape the rest of the app uses.
+ */
+export function skillsView(parts, { evidence = true, semT = null } = {}) {
+  const matched = [], missing = [], optionalMissing = [];
+  for (const p of parts) {
+    const name = p.names.join(" or ");
+    if (p.demonstrated) matched.push({ name, category: p.category, how: "shown" });
+    else if (p.listed) matched.push({ name, category: p.category, how: evidence ? "listed" : "shown" });
+    else if (semT !== null && p.semSim >= semT) matched.push({ name, category: p.category, how: "similar", line: p.semLine });
+    else (p.optional ? optionalMissing : missing).push({ name, category: p.category });
+  }
+  return { matched, missing, optionalMissing, score: skillScoreV2(parts, { evidence, semT }) };
+}
+
 /** Cosine similarity of two normalized vectors. */
 export const cosine = (a, b) => a.reduce((sum, x, i) => sum + x * b[i], 0);
 
